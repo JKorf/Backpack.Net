@@ -1,0 +1,17 @@
+GET
+/api/v1/klines
+false
+UriParams: {"symbol":"SOL_USDC","interval":"1h","startTime":1735689600,"endTime":1735693200,"priceType":"Last"}
+[
+  {
+    "start": "2025-01-01 00:00:00",
+    "end": "2025-01-01 01:00:00",
+    "open": "142",
+    "high": "145",
+    "low": "141",
+    "close": "143",
+    "volume": "20",
+    "quoteVolume": "2860",
+    "trades": 5
+  }
+]

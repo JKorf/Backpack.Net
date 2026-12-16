@@ -1,0 +1,15 @@
+> {"method":"SUBSCRIBE","params":["liquidation.SOL_USDC_PERP"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "liquidation.SOL_USDC_PERP",
+  "data": {
+    "e": "liquidation",
+    "E": 1730225470648996,
+    "s": "SOL_USDC_PERP",
+    "T": 1730225470647080,
+    "S": "Ask",
+    "q": "3.2",
+    "p": "141.25"
+  }
+}

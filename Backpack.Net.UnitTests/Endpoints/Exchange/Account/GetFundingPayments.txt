@@ -1,0 +1,14 @@
+GET
+/wapi/v1/history/funding
+true
+UriParams: {"symbol":"SOL_USDC_PERP","sortDirection":"Desc","limit":20,"offset":2}
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "userId": 2,
+    "subaccountId": null,
+    "quantity": "-0.1234",
+    "intervalEndTimestamp": "2025-01-01T04:00:00",
+    "fundingRate": "0.00015"
+  }
+]

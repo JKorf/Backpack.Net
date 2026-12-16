@@ -1,0 +1,4 @@
+PATCH
+/api/v1/account
+true
+BodyParams: {"autoLend":false}

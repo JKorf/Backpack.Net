@@ -1,0 +1,20 @@
+GET
+/api/v1/borrowLend/apy
+false
+UriParams: {"tierId":"1"}
+{
+  "borrowLend": [
+    {
+      "borrowRate": "0.0133275632621029962419103116",
+      "lendRate": "0.0026421561447671921952414438",
+      "symbol": "SOL"
+    }
+  ],
+  "staking": [
+    {
+      "dilutionFactor": "0.59232694",
+      "stakingRate": "0.03198565",
+      "symbol": "SOL"
+    }
+  ]
+}

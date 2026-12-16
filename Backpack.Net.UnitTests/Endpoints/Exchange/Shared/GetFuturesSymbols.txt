@@ -1,0 +1,22 @@
+GET
+/api/v1/markets
+false
+UriParams: {"marketType":"PERP"}
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "marketType": "PERP",
+    "baseSymbol": "SOL",
+    "quoteSymbol": "USDC",
+    "filters": {
+      "price": {
+        "tickSize": "0.01"
+      },
+      "quantity": {
+        "minQuantity": "0.05",
+        "stepSize": "0.05"
+      }
+    },
+    "orderBookState": "Open"
+  }
+]

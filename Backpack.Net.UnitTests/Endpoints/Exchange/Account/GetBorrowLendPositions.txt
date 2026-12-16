@@ -1,0 +1,27 @@
+GET
+/api/v1/borrowLend/positions
+true
+[
+  {
+    "id": "pos-1",
+    "symbol": "SOL",
+    "imf": "0.05",
+    "mmf": "0.025",
+    "imfFunction": {
+      "type": "sqrt",
+      "base": "0.05",
+      "factor": "0.001"
+    },
+    "mmfFunction": {
+      "type": "sqrt",
+      "base": "0.025",
+      "factor": "0.001"
+    },
+    "netQuantity": "-12.5",
+    "netExposureQuantity": "-12.5",
+    "netExposureNotional": "1750",
+    "markPrice": "140",
+    "estLiquidationPrice": "200.25",
+    "cumulativeInterest": "0.042"
+  }
+]

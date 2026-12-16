@@ -1,0 +1,13 @@
+GET
+/api/v1/markPrices
+false
+UriParams: {"marketType":"PERP","symbol":"SOL_USDC_PERP"}
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "markPrice": "55.12",
+    "indexPrice": "55.15220576",
+    "fundingRate": "-0.0000125",
+    "nextFundingTimestamp": 1735689600000
+  }
+]

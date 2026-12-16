@@ -1,0 +1,14 @@
+GET
+/api/v1/account/limits/order
+true
+UriParams: {"symbol":"SOL_USDC","side":"Ask"}
+{
+  "symbol": "SOL_USDC",
+  "side": "Ask",
+  "price": null,
+  "autoBorrow": null,
+  "autoBorrowRepay": null,
+  "autoLendRedeem": null,
+  "reduceOnly": null,
+  "maxOrderQuantity": "0"
+}

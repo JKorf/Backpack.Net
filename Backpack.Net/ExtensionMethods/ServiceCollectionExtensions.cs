@@ -90,12 +90,9 @@ namespace Microsoft.Extensions.DependencyInjection
 
             services.RegisterSharedApiClient<
                 IBackpackSharedApiClient,
-                BackpackSharedApiClient>(sharedApis => { }
-#warning TODO
-                    //sharedApis
-                    //.Add(client => client.SpotRest)
-                    //.Add(client => client.SpotSocket)
-                    );
+                BackpackSharedApiClient>(sharedApis => sharedApis
+                    .Add(client => client.Rest)
+                    .Add(client => client.Socket));
 
             return services;
         }

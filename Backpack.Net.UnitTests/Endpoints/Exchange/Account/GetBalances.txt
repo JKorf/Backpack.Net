@@ -1,0 +1,15 @@
+GET
+/api/v1/capital
+true
+{
+  "SOL": {
+    "available": "1.25",
+    "locked": "0.1",
+    "staked": "0.02"
+  },
+  "USDC": {
+    "available": "20.01",
+    "locked": "0",
+    "staked": "0"
+  }
+}

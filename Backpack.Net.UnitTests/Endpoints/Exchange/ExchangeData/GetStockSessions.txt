@@ -1,0 +1,14 @@
+GET
+/api/v1/stockSessions
+false
+[
+  {
+    "description": "US Equities Pre-Market (4:00 AM - 9:30 AM ET)",
+    "endTime": "09:30:00",
+    "endWeekday": 5,
+    "name": "US_EQUITIES_PRE_MARKET",
+    "startTime": "04:00:00",
+    "startWeekday": 1,
+    "timezone": "America/New_York"
+  }
+]

@@ -1,0 +1,11 @@
+GET
+/api/v1/ticker
+false
+UriParams: {"symbol":"SOL_USDC"}
+{
+  "symbol": "SOL_USDC",
+  "priceChangePercent": "-0.0125",
+  "volume": "3",
+  "quoteVolume": "25",
+  "trades": 4
+}

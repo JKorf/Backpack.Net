@@ -1,0 +1,21 @@
+POST
+/api/v1/order
+true
+BodyParams: {"symbol":"SOL_USDC","side":"Bid","orderType":"Limit","quantity":"1.5","price":"141.25","clientId":4000000000,"timeInForce":"GTC","postOnly":true,"selfTradePrevention":"RejectTaker","autoBorrow":false,"autoBorrowRepay":true,"autoLend":true,"autoLendRedeem":false,"stopLossTriggerBy":"MarkPrice","stopLossTriggerPrice":"120","stopLossLimitPrice":"115","takeProfitTriggerBy":"LastPrice","takeProfitTriggerPrice":"155","takeProfitLimitPrice":"160"}
+{
+  "id": "28",
+  "clientId": 4000000000,
+  "createdAt": 1735689600123,
+  "executedQuantity": "0",
+  "executedQuoteQuantity": "0",
+  "postOnly": true,
+  "price": "141.25",
+  "quantity": "1.5",
+  "reduceOnly": false,
+  "selfTradePrevention": "RejectTaker",
+  "status": "New",
+  "side": "Bid",
+  "symbol": "SOL_USDC",
+  "timeInForce": "GTC",
+  "orderType": "Limit"
+}

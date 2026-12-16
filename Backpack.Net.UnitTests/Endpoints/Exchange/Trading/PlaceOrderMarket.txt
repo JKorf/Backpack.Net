@@ -1,0 +1,20 @@
+POST
+/api/v1/order
+true
+BodyParams: {"symbol":"SOL_USDC","side":"Ask","orderType":"Market","quoteQuantity":"12.3","slippageTolerance":"0.3","slippageToleranceType":"Percent"}
+{
+  "id": "30",
+  "createdAt": 1735689600123,
+  "executedQuantity": "0.1",
+  "executedQuoteQuantity": "12.3",
+  "timeInForce": "IOC",
+  "selfTradePrevention": "RejectTaker",
+  "status": "Filled",
+  "side": "Ask",
+  "symbol": "SOL_USDC",
+  "orderType": "Market",
+  "quantity": null,
+  "quoteQuantity": "12.3",
+  "slippageTolerance": "0.3",
+  "slippageToleranceType": "Percent"
+}

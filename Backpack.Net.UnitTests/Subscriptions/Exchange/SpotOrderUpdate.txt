@@ -1,0 +1,24 @@
+> {"method":"SUBSCRIBE","params":["account.orderUpdate"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.orderUpdate",
+  "data": {
+    "e": "orderAccepted",
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "s": "SOL_USDC",
+    "i": "45",
+    "O": "USER",
+    "o": "MARKET",
+    "S": "Ask",
+    "X": "New",
+    "f": "IOC",
+    "V": "RejectTaker",
+    "r": false,
+    "q": "1.5",
+    "z": "0",
+    "Z": "0",
+    "t": null
+  }
+}

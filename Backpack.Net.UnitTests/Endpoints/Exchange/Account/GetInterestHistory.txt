@@ -1,0 +1,16 @@
+GET
+/wapi/v1/history/interest
+true
+UriParams: {"asset":"SOL","symbol":"SOL_USDC","positionId":"pos-1","source":"BorrowLend","limit":20,"offset":2,"sortDirection":"Desc"}
+[
+  {
+    "symbol": "SOL",
+    "positionId": "pos-1",
+    "quantity": "12.5",
+    "paymentType": "Borrow",
+    "interestRate": "0.015",
+    "interval": 3600,
+    "marketSymbol": "SOL_USDC",
+    "timestamp": "2025-01-01T04:05:06.123456"
+  }
+]

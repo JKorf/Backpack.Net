@@ -1,0 +1,36 @@
+GET
+/api/v1/position
+true
+UriParams: {"marketType":"PERP","symbol":"SOL_USDC_PERP"}
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "userId": 2,
+    "subaccountId": null,
+    "entryPrice": "140.25",
+    "markPrice": "142",
+    "netQuantity": "-1.25",
+    "netCost": "-175.3125",
+    "netExposureQuantity": "-2",
+    "netExposureNotional": "284",
+    "imf": "0.05",
+    "positionId": "pos-3",
+    "breakEvenPrice": "140",
+    "estLiquidationPrice": "205.8",
+    "imfFunction": {
+      "type": "sqrt",
+      "base": "0.05",
+      "factor": "0.001"
+    },
+    "mmf": "0.025",
+    "mmfFunction": {
+      "type": "sqrt",
+      "base": "0.025",
+      "factor": "0.001"
+    },
+    "pnlRealized": "2.5",
+    "pnlUnrealized": "-2.1875",
+    "cumulativeFundingPayment": "-0.1",
+    "cumulativeInterest": "0"
+  }
+]

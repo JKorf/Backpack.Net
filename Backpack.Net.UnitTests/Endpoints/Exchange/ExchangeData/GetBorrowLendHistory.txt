@@ -1,0 +1,14 @@
+GET
+/api/v1/borrowLend/markets/history
+false
+UriParams: {"interval":"1d","symbol":"SOL"}
+[
+  {
+    "borrowInterestRate": "0.0133221",
+    "borrowedQuantity": "127531.8372962",
+    "lendInterestRate": "0.00264",
+    "lentQuantity": "547022.9538824",
+    "timestamp": "2026-12-16T10:05:00+00:00",
+    "utilization": "0.2331379"
+  }
+]

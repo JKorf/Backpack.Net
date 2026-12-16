@@ -1,0 +1,12 @@
+GET
+/api/v1/markPrices
+false
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "markPrice": "55.12",
+    "indexPrice": null,
+    "fundingRate": null,
+    "nextFundingTimestamp": null
+  }
+]

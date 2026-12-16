@@ -1,0 +1,18 @@
+> {"method":"SUBSCRIBE","params":["ticker.SOL_USDC"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "ticker.SOL_USDC",
+  "data": {
+    "e": "ticker",
+    "E": 1730225470648996,
+    "s": "SOL_USDC",
+    "o": "110",
+    "c": "115.25",
+    "v": "14.3",
+    "V": "1501.6",
+    "n": 10,
+    "h": "118",
+    "l": "101"
+  }
+}

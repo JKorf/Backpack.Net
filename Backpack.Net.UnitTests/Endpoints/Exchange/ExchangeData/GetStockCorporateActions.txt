@@ -1,0 +1,35 @@
+GET
+/api/v1/stocks/corporateActions
+false
+UriParams: {"symbol":"AON"}
+[
+  {
+    "cashPerShare": "0.82",
+    "completedAt": "2026-10-31T00:00:00+00:00",
+    "currency": "USD",
+    "dueBy": "2026-11-16T05:00:00+00:00",
+    "entitlementCutoff": "2026-10-31T00:00:00+00:00",
+    "exDate": "2026-11-02",
+    "kind": "CashDividend",
+    "markets": [],
+    "payDate": "2026-11-13",
+    "recordDate": "2026-11-02",
+    "steps": [
+      {
+        "completedAt": "2026-10-30T23:50:00+00:00",
+        "dueBy": "2026-10-31T00:30:00+00:00",
+        "startsAt": "2026-10-30T23:50:00+00:00",
+        "state": "Done",
+        "step": "OnchainRebase"
+      },
+      {
+        "completedAt": "2026-10-31T00:00:00+00:00",
+        "dueBy": "2026-11-16T05:00:00+00:00",
+        "startsAt": "2026-11-13T05:00:00+00:00",
+        "state": "Done",
+        "step": "ExchangePayout"
+      }
+    ],
+    "symbol": "AON.US"
+  }
+]

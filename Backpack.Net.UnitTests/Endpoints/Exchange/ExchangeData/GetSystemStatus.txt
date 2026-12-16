@@ -1,0 +1,7 @@
+GET
+/api/v1/status
+false
+{
+  "message": null,
+  "status": "Ok"
+}

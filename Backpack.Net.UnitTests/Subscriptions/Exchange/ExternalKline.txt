@@ -1,0 +1,20 @@
+> {"method":"SUBSCRIBE","params":["externalKline.1m.AAPL.US_USDC"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "externalKline.1m.AAPL.US_USDC",
+  "data": {
+    "e": "externalKline",
+    "E": 1730225470648996,
+    "s": "AAPL.US_USDC",
+    "t": "2025-01-01T04:00:00",
+    "T": "2025-01-01T04:01:00",
+    "X": true,
+    "o": null,
+    "h": null,
+    "l": null,
+    "c": null,
+    "v": null,
+    "n": 0
+  }
+}

@@ -1,0 +1,11 @@
+POST
+/api/v1/order
+true
+BodyParams: {"symbol":"SOL_USDC_PERP","orderType":"Market","side":"Ask","quantity":"3","reduceOnly":true}
+{
+  "id": "29",
+  "symbol": "SOL_USDC_PERP",
+  "side": "Ask",
+  "orderType": "Market",
+  "status": "Filled"
+}

@@ -1,0 +1,16 @@
+> {"method":"SUBSCRIBE","params":["markPrice.SOL_USDC_PERP"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "markPrice.SOL_USDC_PERP",
+  "data": {
+    "e": "markPrice",
+    "E": 1730225470648996,
+    "s": "SOL_USDC_PERP",
+    "T": 1730225470647080,
+    "i": "140.2",
+    "p": "140.5",
+    "f": "-0.00012",
+    "n": 1730246400000
+  }
+}

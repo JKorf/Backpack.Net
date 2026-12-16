@@ -1,0 +1,16 @@
+GET
+/wapi/v1/history/borrowLend/positions
+true
+UriParams: {"symbol":"SOL","side":"Borrow","state":"Closed","limit":20,"offset":2,"sortDirection":"Desc"}
+[
+  {
+    "symbol": "SOL",
+    "positionId": "pos-1",
+    "quantity": "12.5",
+    "source": "SpotMargin",
+    "cumulativeInterest": "0.042",
+    "avgInterestRate": "0.015",
+    "side": "Borrow",
+    "createdAt": "2025-01-01T04:05:06.123456"
+  }
+]

@@ -1,0 +1,24 @@
+GET
+/wapi/v1/history/orders
+true
+UriParams: {"marketType":"SPOT","symbol":"SOL_USDC","orderId":"28","strategyId":"29","assetClass":"CRYPTO","sortDirection":"Desc","limit":20,"offset":2}
+[
+  {
+    "id": "28",
+    "clientId": 4000000000,
+    "createdAt": "2025-01-01T00:00:00.123",
+    "executedQuantity": "0",
+    "executedQuoteQuantity": "0",
+    "postOnly": true,
+    "price": "141.25",
+    "quantity": "1.5",
+    "selfTradePrevention": "RejectTaker",
+    "status": "Expired",
+    "side": "Bid",
+    "symbol": "SOL_USDC",
+    "timeInForce": "GTC",
+    "orderType": "Limit",
+    "expiryReason": "InsufficientLiquidity",
+    "strategyId": "29"
+  }
+]

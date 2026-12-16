@@ -1,0 +1,6 @@
+>1 {"method":"SUBSCRIBE","params":["bookTicker.SOL_USDC"],"id":"|id|"}
+>2 {"method":"SUBSCRIBE","params":["bookTicker.BTC_USDC_PERP"],"id":"|id|"}
+<2 {"id":"|id|","error":null}
+<1 {"id":"|id|","error":null}
+=1 {"stream":"bookTicker.BTC_USDC_PERP","data":{"e":"bookTicker","E":1730225470648996,"T":1730225470647080,"s":"BTC_USDC_PERP","u":5000000021,"b":"141.25","B":"1.25","a":null,"A":null}}
+=2 {"stream":"bookTicker.SOL_USDC","data":{"e":"bookTicker","E":1730225470648996,"T":1730225470647080,"s":"SOL_USDC","u":5000000021,"b":"141.25","B":"1.25","a":"141.50","A":"0.1"}}

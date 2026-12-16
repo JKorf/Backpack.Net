@@ -1,0 +1,26 @@
+> {"method":"SUBSCRIBE","params":["depth.SOL_USDC"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "depth.SOL_USDC",
+  "data": {
+    "e": "depth",
+    "E": 1730225470648996,
+    "s": "SOL_USDC",
+    "T": 1730225470647080,
+    "U": 5000000000,
+    "u": 5000000005,
+    "a": [
+      [
+        "142.5",
+        "2.15"
+      ]
+    ],
+    "b": [
+      [
+        "141",
+        "0"
+      ]
+    ]
+  }
+}

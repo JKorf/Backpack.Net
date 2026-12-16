@@ -1,0 +1,15 @@
+GET
+/wapi/v1/history/settlement
+true
+UriParams: {"source":"FundingPayment","sortDirection":"Asc","from":1735689600000,"to":1735776000000,"limit":20,"offset":2}
+[
+  {
+    "quantity": "-0.012",
+    "source": "FundingPayment",
+    "subaccountId": null,
+    "timestamp": "2025-01-01T04:05:06.123456",
+    "userId": 2,
+    "positionId": "pos-3",
+    "engineSequence": 5000000000
+  }
+]

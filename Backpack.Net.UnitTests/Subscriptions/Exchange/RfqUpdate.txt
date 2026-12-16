@@ -1,0 +1,23 @@
+> {"method":"SUBSCRIBE","params":["account.rfqUpdate"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.rfqUpdate",
+  "data": {
+    "e": "rfqFilled",
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "s": "SOL_USDC_PERP",
+    "R": 9007199254740993,
+    "X": "Filled",
+    "w": 1730225470999,
+    "W": 1730225471999,
+    "u": 5000000001,
+    "C": 4000000000,
+    "S": "Ask",
+    "q": "2",
+    "p": "144.5",
+    "l": "2",
+    "z": "2"
+  }
+}

@@ -1,0 +1,19 @@
+GET
+/api/v1/account
+true
+{
+  "autoBorrowSettlements": true,
+  "autoLend": false,
+  "autoRealizePnl": true,
+  "autoRepayBorrows": true,
+  "borrowLimit": "10000",
+  "futuresMakerFee": "-0.1",
+  "futuresTakerFee": "3.5",
+  "leverageLimit": "3.5",
+  "limitOrders": 2,
+  "liquidating": false,
+  "positionLimit": "35000",
+  "spotMakerFee": "1",
+  "spotTakerFee": "2",
+  "triggerOrders": 0
+}

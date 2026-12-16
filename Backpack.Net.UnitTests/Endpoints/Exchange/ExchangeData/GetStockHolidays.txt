@@ -1,0 +1,21 @@
+GET
+/api/v1/stockHolidays
+false
+[
+  {
+    "date": "2026-06-18",
+    "endTime": "23:59:59",
+    "market": "US_EQUITIES",
+    "name": "Juneteenth eve (overnight close)",
+    "startTime": "20:00:00",
+    "timezone": "America/New_York"
+  },
+  {
+    "date": "2026-06-18",
+    "endTime": null,
+    "market": "US_EQUITIES",
+    "name": "Full closure",
+    "startTime": null,
+    "timezone": "America/New_York"
+  }
+]

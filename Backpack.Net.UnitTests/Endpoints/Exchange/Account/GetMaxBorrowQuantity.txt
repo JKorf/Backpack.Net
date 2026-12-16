@@ -1,0 +1,8 @@
+GET
+/api/v1/account/limits/borrow
+true
+UriParams: {"symbol":"SOL"}
+{
+  "symbol": "SOL",
+  "maxBorrowQuantity": "2.25"
+}

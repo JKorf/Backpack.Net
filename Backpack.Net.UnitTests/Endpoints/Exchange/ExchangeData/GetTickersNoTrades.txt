@@ -1,0 +1,15 @@
+GET
+/api/v1/tickers
+false
+[
+  {
+    "symbol": "SOL_USDC",
+    "firstPrice": null,
+    "lastPrice": "",
+    "priceChange": null,
+    "priceChangePercent": "",
+    "volume": "0",
+    "quoteVolume": "0",
+    "trades": "0"
+  }
+]

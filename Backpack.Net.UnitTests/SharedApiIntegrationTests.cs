@@ -37,7 +37,10 @@ namespace Backpack.Net.UnitTests
 
         protected override SharedApiTestConfig GetConfig(ISharedRest client, CapabilityOptions options)
         {
-            return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDT"), "ETH");
+            if (options.SupportedTradingModes.Contains(TradingMode.Spot))
+                return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDC"), "ETH");
+
+            return new SharedApiTestConfig(new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDC"), "ETH");
         }
     }
 
@@ -70,7 +73,10 @@ namespace Backpack.Net.UnitTests
 
         protected override SharedApiTestConfig GetConfig(ISharedSocket client, CapabilityOptions options)
         {
-            return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDT"), "ETH");
+            if (options.SupportedTradingModes.Contains(TradingMode.Spot))
+                return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDC"), "ETH");
+
+            return new SharedApiTestConfig(new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDC"), "ETH");
         }
     }
 }

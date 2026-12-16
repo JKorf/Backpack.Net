@@ -1,0 +1,11 @@
+POST
+/api/v1/order
+true
+BodyParams: {"symbol":"SOL_USDC","orderType":"Limit","side":"Bid","quantity":"1.5","price":"141.25","postOnly":true,"clientId":4000000000}
+{
+  "id": "28",
+  "symbol": "SOL_USDC",
+  "side": "Bid",
+  "orderType": "Limit",
+  "status": "New"
+}

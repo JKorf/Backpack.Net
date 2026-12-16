@@ -1,0 +1,27 @@
+POST
+/wapi/v1/capital/withdrawals
+true
+BodyParams: {"address":"test-address","autoBorrow":false,"autoLendRedeem":true,"blockchain":"Solana","clientId":"client-1","quantity":"12.34","symbol":"USDC","twoFactorToken":"000001"}
+{
+  "id": 7,
+  "blockchain": "Solana",
+  "clientId": "client-1",
+  "identifier": null,
+  "quantity": "12.34",
+  "fee": "0.1",
+  "fiatFee": null,
+  "fiatState": null,
+  "fiatSymbol": null,
+  "providerId": null,
+  "symbol": "USDC",
+  "status": "pending",
+  "subaccountId": 2,
+  "toAddress": "test-address",
+  "transactionHash": null,
+  "createdAt": "2025-01-01T04:05:06.123456",
+  "isInternal": false,
+  "bankName": null,
+  "bankIdentifier": null,
+  "accountIdentifier": null,
+  "triggerAt": null
+}

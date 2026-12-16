@@ -1,0 +1,14 @@
+> {"method":"SUBSCRIBE","params":["account.positionUpdate"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.positionUpdate",
+  "data": {
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "s": "SOL_USDC_PERP",
+    "i": 5000000021,
+    "p": "0.12",
+    "q": "-2"
+  }
+}

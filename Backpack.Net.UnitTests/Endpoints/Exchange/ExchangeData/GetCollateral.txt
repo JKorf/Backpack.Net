@@ -1,0 +1,26 @@
+GET
+/api/v1/collateral
+false
+[
+  {
+    "haircutFunction": {
+      "kind": {
+        "base": "0.75",
+        "positiveCurvePenalty": "0.002",
+        "type": "inverseSqrt"
+      },
+      "weight": "1"
+    },
+    "imfFunction": {
+      "base": "0.3",
+      "factor": "0.00048",
+      "type": "sqrt"
+    },
+    "mmfFunction": {
+      "base": "0.15",
+      "factor": "0.000288",
+      "type": "sqrt"
+    },
+    "symbol": "SUI"
+  }
+]

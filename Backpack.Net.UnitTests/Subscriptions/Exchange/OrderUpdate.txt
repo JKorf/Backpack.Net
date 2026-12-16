@@ -1,0 +1,41 @@
+> {"method":"SUBSCRIBE","params":["account.orderUpdate"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.orderUpdate",
+  "data": {
+    "e": "orderFill",
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "s": "SOL_USDC_PERP",
+    "A": "Cross",
+    "i": "44",
+    "c": 4000000000,
+    "H": 5000000000,
+    "I": "43",
+    "O": "USER",
+    "o": "LIMIT",
+    "S": "Bid",
+    "X": "PartiallyFilled",
+    "f": "GTC",
+    "V": "Allow",
+    "r": false,
+    "y": true,
+    "p": "145",
+    "q": "1.5",
+    "z": "1",
+    "Z": "145",
+    "t": 5000000001,
+    "L": "145",
+    "l": "1",
+    "m": true,
+    "N": "USDC",
+    "n": "0.05",
+    "a": "150",
+    "d": "MarkPrice",
+    "j": "149",
+    "b": "142",
+    "g": "LastPrice",
+    "k": "141"
+  }
+}

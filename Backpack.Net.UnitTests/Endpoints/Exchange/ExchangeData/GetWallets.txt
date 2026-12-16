@@ -1,0 +1,9 @@
+GET
+/api/v1/wallets
+false
+[
+  {
+    "address": "example-address",
+    "blockchain": "Solana"
+  }
+]

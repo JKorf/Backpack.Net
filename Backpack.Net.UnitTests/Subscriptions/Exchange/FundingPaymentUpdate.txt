@@ -1,0 +1,17 @@
+> {"method":"SUBSCRIBE","params":["account.fundingPayment.SOL_USDC_PERP"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.fundingPayment.SOL_USDC_PERP",
+  "data": {
+    "e": "fundingPayment",
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "s": "SOL_USDC_PERP",
+    "i": 5000000021,
+    "A": "Isolated",
+    "I": 1730224800000000,
+    "f": "0.00015",
+    "q": "-0.032"
+  }
+}

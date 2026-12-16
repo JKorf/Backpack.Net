@@ -1,0 +1,14 @@
+GET
+/api/v1/account/limits/order
+true
+UriParams: {"symbol":"SOL_USDC","side":"Bid","price":"123.45","reduceOnly":"false","autoBorrow":"true","autoBorrowRepay":"false","autoLendRedeem":"true"}
+{
+  "symbol": "SOL_USDC",
+  "side": "Bid",
+  "price": "123.45",
+  "reduceOnly": false,
+  "autoBorrow": true,
+  "autoBorrowRepay": false,
+  "autoLendRedeem": true,
+  "maxOrderQuantity": "12.75"
+}

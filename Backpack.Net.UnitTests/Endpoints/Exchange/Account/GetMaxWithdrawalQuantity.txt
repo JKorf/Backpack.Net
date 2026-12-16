@@ -1,0 +1,10 @@
+GET
+/api/v1/account/limits/withdrawal
+true
+UriParams: {"symbol":"SOL","autoBorrow":"false","autoLendRedeem":"true"}
+{
+  "symbol": "SOL",
+  "autoBorrow": false,
+  "autoLendRedeem": true,
+  "maxWithdrawalQuantity": "0.455"
+}

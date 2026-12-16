@@ -1,0 +1,20 @@
+GET
+/wapi/v1/history/fills
+true
+UriParams: {"marketType":"SPOT","symbol":"SOL_USDC","orderId":"28","strategyId":"29","assetClass":"CRYPTO","sortDirection":"Desc","limit":20,"offset":2,"from":1735689600000,"to":1735776000000,"fillType":"User"}
+[
+  {
+    "clientId": "4000000000",
+    "fee": "0.01",
+    "feeSymbol": "USDC",
+    "isMaker": true,
+    "orderId": "28",
+    "price": "141.25",
+    "quantity": "1.5",
+    "side": "Bid",
+    "symbol": "SOL_USDC",
+    "systemOrderType": null,
+    "timestamp": "2025-01-01T04:05:06.123456",
+    "tradeId": 5000000000
+  }
+]

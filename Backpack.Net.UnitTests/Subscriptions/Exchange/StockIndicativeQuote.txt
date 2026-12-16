@@ -1,0 +1,20 @@
+> {"method":"SUBSCRIBE","params":["stockIndicativeQuote.0700.HK"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "stockIndicativeQuote.0700.HK",
+  "data": {
+    "e": "stockIndicativeQuote",
+    "symbol": "0700.HK",
+    "timestamp": 1730225470647,
+    "session": "US_EQUITIES_REGULAR",
+    "ask": "242",
+    "bid": "240",
+    "estimatedAsk": "241.85",
+    "estimatedBid": "240.1",
+    "minQuantity": "0.01",
+    "maxQuantity": "100",
+    "stepSize": "0.01",
+    "reason": null
+  }
+}

@@ -1,0 +1,13 @@
+GET
+/wapi/v1/history/dust
+true
+UriParams: {"symbol":"SOL","id":5000000000,"sortDirection":"Desc","limit":20,"offset":2}
+[
+  {
+    "id": 5000000000,
+    "quantity": "0.00001",
+    "symbol": "SOL",
+    "usdcReceived": "0.001",
+    "timestamp": "2025-01-01T04:05:06.123456"
+  }
+]

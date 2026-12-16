@@ -17,10 +17,19 @@ namespace Backpack.Net
     public static class BackpackExchange
     {
         internal static JsonSerializerOptions _serializerContext = SerializerOptions.WithConverters(JsonSerializerContextCache.GetOrCreate<BackpackSourceGenerationContext>());
-        internal static ParameterSerializationSettings _parameterSerializationSettings = new ParameterSerializationSettings
-        {
+        internal static readonly ParameterSerializationSettings _parameterSerializationSettings = CreateParameterSettings(BoolSerialization.String);
+        internal static readonly ParameterSerializationSettings _bodyParameterSerializationSettings = CreateParameterSettings(BoolSerialization.Bool);
 
-        };
+        // Query flags use lowercase strings, while JSON bodies require boolean values.
+        private static ParameterSerializationSettings CreateParameterSettings(BoolSerialization boolSerialization)
+            => new ParameterSerializationSettings
+            {
+                Decimal = DecimalSerialization.String,
+                DateTimes = DateTimeSerialization.MillisecondsNumber,
+                Bool = boolSerialization,
+                Array = ArrayParametersSerialization.MultipleValues,
+                SortComparer = StringComparer.Ordinal
+            };
 
         /// <summary>
         /// Platform metadata

@@ -1,0 +1,15 @@
+> {"method":"SUBSCRIBE","params":["account.balanceUpdate"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.balanceUpdate",
+  "data": {
+    "e": "balanceUpdate",
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "a": "SOL",
+    "A": "12.54",
+    "L": "0.3",
+    "S": "1.5"
+  }
+}

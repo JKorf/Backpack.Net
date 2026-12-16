@@ -11,32 +11,28 @@ namespace Backpack.Net.Objects.Sockets.Subscriptions
     internal class BackpackSubscription<T> : Subscription
     {
         private readonly Action<DateTime, string?, T> _handler;
+        private readonly string[] _topics;
 
-        /// <summary>
-        /// ctor
-        /// </summary>
-        /// <param name="logger"></param>
-        /// <param name="topics"></param>
-        /// <param name="handler"></param>
-        /// <param name="auth"></param>
-        public BackpackSubscription(ILogger logger, string[] topics, Action<DateTime, string?, T> handler, bool auth) : base(logger, auth)
+        public BackpackSubscription(ILogger logger, string[] topics, bool authenticated, Action<DateTime, string?, T> handler) : base(logger, authenticated)
         {
             _handler = handler;
+            _topics = topics;
+            IndividualSubscriptionCount = topics.Length;
 
             MessageRouter = MessageRouter.CreateForEvent<T>(topics, DoHandleMessage);
         }
 
         /// <inheritdoc />
-        protected override Query? GetSubQuery(SocketConnection connection)
-        {
-            throw new NotImplementedException();
-        }
+        protected override Query GetSubQuery(SocketConnection connection)
+            => new BackpackQuery("SUBSCRIBE", _topics, Authenticated
+                ? ((BackpackAuthenticationProvider)connection.ApiClient.GetAuthenticationProvider()!).GetSubscriptionSignature(connection.ApiClient)
+                : null);
 
         /// <inheritdoc />
-        protected override Query? GetUnsubQuery(SocketConnection connection)
-        {
-            throw new NotImplementedException();
-        }
+        protected override Query GetUnsubQuery(SocketConnection connection)
+            => new BackpackQuery("UNSUBSCRIBE", _topics, Authenticated
+                ? [((BackpackAuthenticationProvider)connection.ApiClient.GetAuthenticationProvider()!).ApiCredentials.Key]
+                : null);
 
         /// <inheritdoc />
         public CallResult DoHandleMessage(SocketConnection connection, DateTime receiveTime, string? originalData, T message)

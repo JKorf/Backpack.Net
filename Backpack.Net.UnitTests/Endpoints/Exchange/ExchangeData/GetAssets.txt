@@ -1,0 +1,25 @@
+GET
+/api/v1/assets
+false
+UriParams: {"country":"NL"}
+[
+  {
+    "coingeckoId": "bitcoin",
+    "displayName": "Bitcoin",
+    "symbol": "BTC",
+    "tokens": [
+      {
+        "blockchain": "Bitcoin",
+        "contractAddress": "bc1",
+        "depositEnabled": true,
+        "displayName": "Bitcoin",
+        "maximumWithdrawal": null,
+        "minimumDeposit": "0.000046",
+        "minimumWithdrawal": "0.000092",
+        "nativeDecimals": 8,
+        "withdrawEnabled": true,
+        "withdrawalFee": "0.000046"
+      }
+    ]
+  }
+]

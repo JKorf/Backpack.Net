@@ -1,0 +1,24 @@
+GET
+/api/v1/borrowLend/markets
+false
+[
+  {
+    "assetMarkPrice": "55.12",
+    "borrowInterestRate": "0.0133231508023470892051243973",
+    "borrowedQuantity": "127537.1372962179",
+    "fee": "0.15",
+    "lendInterestRate": "0.002640406916118468066854447",
+    "lentQuantity": "547005.4737834887",
+    "maxUtilization": "1",
+    "openBorrowLendLimit": "2000000",
+    "optimalUtilization": "0.7",
+    "state": "Open",
+    "stepSize": "0.0000000001",
+    "symbol": "SOL",
+    "throttleUpdateFraction": "0.125",
+    "throttleUtilizationBound": "0.86875",
+    "throttleUtilizationThreshold": "0.85",
+    "timestamp": "2026-12-16T10:06:53.337742+00:00",
+    "utilization": "0.2331551390410740610896769533"
+  }
+]

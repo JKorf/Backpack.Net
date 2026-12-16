@@ -1,0 +1,7 @@
+GET
+/wapi/v1/capital/deposit/address
+true
+UriParams: {"blockchain":"NewChain-v2"}
+{
+  "address": "test-address"
+}

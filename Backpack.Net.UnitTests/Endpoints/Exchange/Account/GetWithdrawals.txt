@@ -1,0 +1,29 @@
+GET
+/wapi/v1/capital/withdrawals
+true
+UriParams: {"id":7,"clientId":"client-1","from":1735689600000,"to":1735776000000,"limit":20,"offset":2}
+[
+  {
+    "id": 7,
+    "blockchain": "NewChain-v2",
+    "clientId": "client-1",
+    "identifier": null,
+    "quantity": "12.34",
+    "fee": "0.1",
+    "fiatFee": null,
+    "fiatState": null,
+    "fiatSymbol": null,
+    "providerId": null,
+    "symbol": "USDC",
+    "status": "pending",
+    "subaccountId": 2,
+    "toAddress": "test-address",
+    "transactionHash": null,
+    "createdAt": "2025-01-01T04:05:06.123456",
+    "isInternal": false,
+    "bankName": null,
+    "bankIdentifier": null,
+    "accountIdentifier": null,
+    "triggerAt": null
+  }
+]

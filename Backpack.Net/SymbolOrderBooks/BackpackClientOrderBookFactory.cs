@@ -27,10 +27,9 @@ namespace Backpack.Net.SymbolOrderBooks
         {
             var config = new BookConfig(levels, null)
             {
-#warning TODO
-                SkipSequenceCheckFirstUpdateAfterSnapshotSet = true,
-                MinFirstBufferedUpdateWait = TimeSpan.FromMilliseconds(100),
-                MaxFirstBufferedUpdateWait = TimeSpan.FromMilliseconds(250),
+                SequencesAreConsecutive = true,
+                MinFirstBufferedUpdateWait = TimeSpan.FromMilliseconds(250),
+                MaxFirstBufferedUpdateWait = TimeSpan.FromMilliseconds(500),
             };
             return Create(symbol, config, exchangeParameters);
         }

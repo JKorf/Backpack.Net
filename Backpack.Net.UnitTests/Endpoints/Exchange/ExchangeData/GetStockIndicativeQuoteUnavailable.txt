@@ -1,0 +1,15 @@
+GET
+/api/v1/stockIndicativeQuote
+false
+UriParams: {"symbol":"AAPL","side":"Ask","quantity":"0.00000001"}
+{
+  "available": false,
+  "publishedAt": 1797415935217,
+  "quantity": "0.00000001",
+  "quantityFilter": {"maxQuantity":"1000","minQuantity":"1","stepSize":"1"},
+  "reason": "quantityBelowMinimum",
+  "restingLimitBound": "362.06",
+  "session": "US_EQUITIES_PRE_MARKET",
+  "side": "Ask",
+  "symbol": "AAPL.US"
+}

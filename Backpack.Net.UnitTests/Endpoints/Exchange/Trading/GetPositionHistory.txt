@@ -1,0 +1,29 @@
+GET
+/wapi/v1/history/position
+true
+[
+  {
+    "entryPrice": "140.25",
+    "markPrice": "142",
+    "netQuantity": "-1.25",
+    "netCost": "-175.3125",
+    "netExposureQuantity": "-2",
+    "netExposureNotional": "284",
+    "imf": "0.05",
+    "id": "pos-3",
+    "symbol": "SOL_USDC_PERP",
+    "cumulativePnlRealized": "2.5",
+    "unrealizedPnl": "-2.1875",
+    "fundingQuantity": "-0.1",
+    "interest": "0",
+    "liquidated": "0",
+    "fees": "0.01",
+    "state": "Open",
+    "closedVolume": "0",
+    "liquidationFees": "0",
+    "closingPrice": null,
+    "accountLeverage": null,
+    "openedAt": "2025-01-01T04:05:06.123456",
+    "closedAt": null
+  }
+]

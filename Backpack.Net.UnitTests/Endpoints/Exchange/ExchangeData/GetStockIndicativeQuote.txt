@@ -1,0 +1,21 @@
+GET
+/api/v1/stockIndicativeQuote
+false
+UriParams: {"symbol":"AAPL","side":"Bid","quantity":"1.25"}
+{
+  "available": true,
+  "estimatedPrice": "329.45",
+  "price": "330.28",
+  "publishedAt": 1797415705217,
+  "quantity": "1.25",
+  "quantityFilter": {
+    "maxQuantity": "1000",
+    "minQuantity": "1",
+    "stepSize": "1"
+  },
+  "quoteQuantity": "412.85",
+  "restingLimitBound": "296.17",
+  "session": "US_EQUITIES_PRE_MARKET",
+  "side": "Bid",
+  "symbol": "AAPL.US"
+}

@@ -1,0 +1,18 @@
+GET
+/api/v1/securities
+false
+[
+  {
+    "asset": "AAPL.US",
+    "cusip": "037833100",
+    "name": "Apple Inc.",
+    "sessions": [
+      {
+        "maxQuantity": "1000",
+        "minQuantity": "1",
+        "name": "US_EQUITIES_PRE_MARKET",
+        "stepSize": "1"
+      }
+    ]
+  }
+]

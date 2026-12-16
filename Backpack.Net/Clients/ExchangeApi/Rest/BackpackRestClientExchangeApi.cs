@@ -65,12 +65,17 @@ namespace Backpack.Net.Clients.ExchangeApi
 
         internal async Task<HttpResult> SendAsync(RequestDefinition definition, Parameters? parameters, CancellationToken cancellationToken, int? weight = null)
         {
-            var result = await base.SendAsync<Unit>(definition, parameters, cancellationToken, null, weight).ConfigureAwait(false);
+            var result = await SendAsync<Unit>(definition, parameters, cancellationToken, weight).ConfigureAwait(false);
             return result;
         }
 
         internal async Task<HttpResult<T>> SendAsync<T>(RequestDefinition definition, Parameters? parameters, CancellationToken cancellationToken, int? weight = null)
         {
+#if !NET8_0_OR_GREATER
+            // Check before the base client starts time synchronization or wraps signing exceptions.
+            if (definition.Authenticated)
+                throw new PlatformNotSupportedException(BackpackAuthenticationProvider.UnsupportedMessage);
+#endif
             var result = await base.SendAsync<T>(definition, parameters, cancellationToken, null, weight).ConfigureAwait(false);
             return result;
         }

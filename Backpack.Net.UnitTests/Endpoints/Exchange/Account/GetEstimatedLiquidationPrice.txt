@@ -1,0 +1,7 @@
+GET
+/api/v1/borrowLend/position/liquidationPrice
+false
+{
+  "liquidationPrice": "200.25",
+  "markPrice": "140"
+}

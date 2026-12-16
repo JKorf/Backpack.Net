@@ -1,0 +1,15 @@
+GET
+/api/v1/openInterest
+false
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "openInterest": "88883.26",
+    "timestamp": 1735689600018
+  },
+  {
+    "symbol": "SOL_USDC",
+    "openInterest": null,
+    "timestamp": 1735689600018
+  }
+]

@@ -28,18 +28,19 @@ namespace Backpack.Net.Clients.MessageHandlers
             if (error != null)
                 return error;
 
-#warning check
-
-            int? code = document!.RootElement.TryGetProperty("code", out var codeProp) ? codeProp.GetInt32() : null;
-            string? msg = document.RootElement.TryGetProperty("msg", out var msgProp) ? msgProp.GetString() : null;
-            if (msg == null)
+            using var response = document!;
+            var root = response.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
                 return new ServerError(ErrorInfo.Unknown);
 
+            var code = root.TryGetProperty("code", out var codeProp) ? codeProp.ToString() : null;
+            var message = root.TryGetProperty("message", out var msg) || root.TryGetProperty("msg", out msg)
+                ? msg.ToString()
+                : null;
             if (code == null)
-                return new ServerError(new ErrorInfo(ErrorType.Unknown, false, msg));
+                return new ServerError(ErrorInfo.Unknown with { Message = message });
 
-            var errorInfo = _errorMapping.GetErrorInfo(code.ToString()!, msg);
-            return new ServerError(code.Value.ToString(), errorInfo);
+            return new ServerError(code, _errorMapping.GetErrorInfo(code, message));
         }
     }
 }

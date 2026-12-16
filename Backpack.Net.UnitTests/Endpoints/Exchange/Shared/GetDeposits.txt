@@ -1,0 +1,14 @@
+GET
+/wapi/v1/capital/deposits
+true
+UriParams: {"limit":1,"offset":2}
+[
+  {
+    "symbol": "SOL",
+    "quantity": "1.5",
+    "createdAt": "2025-01-01T00:00:00",
+    "status": "confirmed",
+    "source": "Solana",
+    "id": 72
+  }
+]

@@ -36,8 +36,11 @@ That test compiles the examples. It does not execute their exchange operations o
 
 ## Implementation conventions
 
+- Use CRLF line endings.
+- Use `IEnumerable<T>` for collection inputs and arrays (`T[]`) for collection outputs and model properties.
 - Use the matching client interface and a neighboring endpoint implementation as the starting point. Preserve endpoint metadata, serialization, signing, rate limits, and cancellation behavior.
 - Update public interfaces and XML documentation together with implementations. Add meaningful request/response or subscription coverage when behavior changes.
+- Reuse the existing test structures. Extend [RestRequestTests](Backpack.Net.UnitTests/RestRequestTests.cs) and its [endpoint fixtures](Backpack.Net.UnitTests/Endpoints/) for REST endpoints. Extend [SocketSubscriptionTests](Backpack.Net.UnitTests/SocketSubscriptionTests.cs) and its [subscription fixtures](Backpack.Net.UnitTests/Subscriptions/) for WebSocket subscriptions.
 - Keep Shared API adapters consistent with native endpoint behavior. Verify capability support and trading modes against the implemented surface.
 - Preserve serialization compatibility and source-generated JSON metadata when changing models.
 - Keep changes compatible with every target in the library project. Gate framework-specific APIs where required.
@@ -58,6 +61,7 @@ Use these terms in public C# names. Preserve Backpack's exact field names and va
 ## Enums
 
 - Use an enum for a bounded set of strings or integers that represent categories or states.
+- Use `string` for network names in parameters and models, including deposit sources. Preserve the exact spelling and casing because supported networks change frequently.
 - Annotate the enum with `[JsonConverter(typeof(EnumConverter<ENUMTYPE>))]`, replacing `ENUMTYPE` with the enum's name.
 - Map each member with `[Map("STRINGORINTVALUE")]`. Quote integer codes too, for example `[Map("1")]`.
 - Write each member's XML summary as `["<c>JSONVALUE</c>"] VALUEDESCRIPTION`. Use the exact mapped value, including casing.
@@ -67,9 +71,15 @@ Use these terms in public C# names. Preserve Backpack's exact field names and va
 - Use `int` or `long` for whole numbers. Choose the type that covers the field's maximum range.
 - Use `DateTime` for timestamps, including those encoded as integers.
 - Use `decimal` for any numeric field that can have a fractional part, even when the API sends it as a JSON string.
+- Use nullable annotations (`?`) for response properties that may be null, omitted, or empty. A count can usually be non-nullable because zero is a valid count. Use `decimal?` for `LastTradePrice` when no trade price is available, since zero would represent an actual price.
+- Use `ArrayConverter<T>` when a JSON array represents a single C# object. Map each position with `[ArrayProperty(index)]`, as in [BackpackOrderBookEntry](Backpack.Net/Objects/Models/BackpackOrderBook.cs).
 - Write each property's XML summary as `["<c>JSONVALUE</c>"] VALUEDESCRIPTION`, using the JSON field name for `JSONVALUE`.
 
 ## Endpoints
+
+Keep API-wide serialization defaults in [BackpackExchange](Backpack.Net/BackpackExchange.cs). Create query parameters with `new Parameters(BackpackExchange._parameterSerializationSettings)`. For JSON bodies, use `BackpackExchange._bodyParameterSerializationSettings` to preserve native booleans.
+
+Pass typed values directly to `parameters.Add`. Specify a serialization override only when a field requires a different format. For example, K-line timestamps use Unix seconds, so use `parameters.Add("startTime", startTime, DateTimeSerialization.SecondsNumber)`. For the default Unix milliseconds, use `parameters.Add("from", startTime)`.
 
 Make optional API parameters nullable and default them to `null`. End every endpoint signature with `CancellationToken ct = default` and forward `ct` to the underlying call.
 

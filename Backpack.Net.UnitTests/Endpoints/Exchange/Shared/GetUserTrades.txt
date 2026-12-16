@@ -1,0 +1,18 @@
+GET
+/wapi/v1/history/fills
+true
+UriParams: {"marketType":"PERP","symbol":"SOL_USDC_PERP","limit":1,"offset":2,"sortDirection":"Asc"}
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "price": "140.2",
+    "quantity": "1.2",
+    "orderId": "35",
+    "tradeId": 6000000000,
+    "side": "Ask",
+    "fee": "0.1",
+    "feeSymbol": "USDC",
+    "isMaker": true,
+    "timestamp": "2025-01-01T04:05:06.123456"
+  }
+]

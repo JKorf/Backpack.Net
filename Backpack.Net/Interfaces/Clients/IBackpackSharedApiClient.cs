@@ -1,4 +1,4 @@
-using CryptoExchange.Net.Interfaces.Clients;
+using Backpack.Net.Interfaces.Clients.ExchangeApi;
 using CryptoExchange.Net.SharedApis;
 
 namespace Backpack.Net.Interfaces.Clients
@@ -8,6 +8,14 @@ namespace Backpack.Net.Interfaces.Clients
     /// </summary>
     public interface IBackpackSharedApiClient : ISharedApiClientBase
     {
-#warning TODO
+        /// <summary>
+        /// Shared REST operations
+        /// </summary>
+        IBackpackRestClientExchangeSharedApi Rest { get; }
+
+        /// <summary>
+        /// Shared WebSocket operations
+        /// </summary>
+        IBackpackSocketClientExchangeSharedApi Socket { get; }
     }
 }

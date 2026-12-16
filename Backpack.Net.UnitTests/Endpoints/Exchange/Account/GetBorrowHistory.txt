@@ -1,0 +1,16 @@
+GET
+/wapi/v1/history/borrowLend
+true
+UriParams: {"symbol":"SOL","positionId":"pos-1","type":"BorrowRepay","sources":"Manual%2CSpotMargin","from":1735689600000,"to":1735776000000,"limit":20,"offset":2,"sortDirection":"Desc"}
+[
+  {
+    "symbol": "SOL",
+    "positionId": "pos-1",
+    "quantity": "12.5",
+    "eventType": "BorrowRepay",
+    "positionQuantity": "2.5",
+    "source": "Manual",
+    "spotMarginOrderId": null,
+    "timestamp": "2025-01-01T04:05:06.123456"
+  }
+]

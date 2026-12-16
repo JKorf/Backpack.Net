@@ -1,0 +1,18 @@
+> {"method":"SUBSCRIBE","params":["trade.SOL_USDC"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "trade.SOL_USDC",
+  "data": {
+    "e": "trade",
+    "E": 1730225470648996,
+    "s": "SOL_USDC",
+    "T": 1730225470647080,
+    "a": "seller-1",
+    "b": "buyer-2",
+    "m": true,
+    "t": 5000000042,
+    "p": "141.25",
+    "q": "0.145"
+  }
+}

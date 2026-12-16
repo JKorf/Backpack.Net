@@ -1,0 +1,14 @@
+GET
+/api/v1/trades
+false
+UriParams: {"symbol":"SOL_USDC","limit":"1"}
+[
+  {
+    "id": 382223708,
+    "isBuyerMaker": false,
+    "price": "55.2",
+    "quantity": "0.1",
+    "quoteQuantity": "5.52",
+    "timestamp": 1797415702306
+  }
+]

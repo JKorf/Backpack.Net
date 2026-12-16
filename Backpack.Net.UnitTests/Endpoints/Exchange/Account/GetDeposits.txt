@@ -1,0 +1,22 @@
+GET
+/wapi/v1/capital/deposits
+true
+UriParams: {"transactionHash":"tx-1","excludePlatform":"false","from":1735689600000,"to":1735776000000,"limit":20,"offset":2}
+[
+  {
+    "id": 123,
+    "toAddress": "test-address",
+    "fromAddress": null,
+    "source": "newChain-v2",
+    "status": "confirmed",
+    "transactionHash": "tx-1",
+    "symbol": "SOL",
+    "quantity": "0.005",
+    "createdAt": "2025-01-01T04:05:06.123456",
+    "fiatAmount": null,
+    "fiatCurrency": null,
+    "institutionBic": null,
+    "institutionName": null,
+    "platformMemo": null
+  }
+]

@@ -1,22 +1,33 @@
+using CryptoExchange.Net;
 using CryptoExchange.Net.Objects;
 using CryptoExchange.Net.Sockets;
 using CryptoExchange.Net.Sockets.Default;
 using CryptoExchange.Net.Sockets.Default.Routing;
 using System;
-using Backpack.Net.Objects.Models;
+using System.Globalization;
 
 namespace Backpack.Net.Objects.Sockets
 {
-    internal class BackpackQuery<T> : Query<T>
+    internal class BackpackQuery : Query<BackpackSocketResponse>
     {
-        public BackpackQuery(BackpackModel request, bool authenticated, int weight = 1) : base(request, authenticated, weight)
+        public BackpackQuery(string method, string[] topics, string[]? signature = null)
+            : this(new BackpackSocketRequest(ExchangeHelpers.NextId().ToString(CultureInfo.InvariantCulture), method, topics, signature))
         {
-            MessageRouter = MessageRouter.CreateForQuery<T>("", HandleMessage);
         }
 
-        public CallResult<T> HandleMessage(SocketConnection connection, DateTime receiveTime, string? originalData, T message)
+        private BackpackQuery(BackpackSocketRequest request) : base(request, request.Signature != null)
         {
-            return CallResult.Ok(message, originalData);
+            MessageRouter = MessageRouter.CreateForQuery<BackpackSocketResponse>(request.Id, HandleMessage);
+        }
+
+        private static CallResult<BackpackSocketResponse> HandleMessage(SocketConnection connection, DateTime receiveTime, string? originalData, BackpackSocketResponse message)
+        {
+            if (message.Error == null)
+                return CallResult.Ok(message, originalData);
+
+            var code = message.Error.Code.ToString(CultureInfo.InvariantCulture);
+            return CallResult.Fail<BackpackSocketResponse>(
+                new ServerError(code, BackpackErrors.Errors.GetErrorInfo(code, message.Error.Message)), originalData);
         }
     }
 }

@@ -1,0 +1,25 @@
+> {"method":"SUBSCRIBE","params":["account.positionUpdate.SOL_USDC_PERP"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.positionUpdate.SOL_USDC_PERP",
+  "data": {
+    "e": "positionAdjusted",
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "s": "SOL_USDC_PERP",
+    "A": "Isolated",
+    "i": 5000000021,
+    "B": "145",
+    "M": "144",
+    "P": "2",
+    "Q": "-3",
+    "b": "145.2",
+    "f": "0.05",
+    "l": "0",
+    "m": "0.025",
+    "n": "432",
+    "p": "0.12",
+    "q": "-2"
+  }
+}

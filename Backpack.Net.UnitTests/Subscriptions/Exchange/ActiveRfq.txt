@@ -1,0 +1,17 @@
+> {"method":"SUBSCRIBE","params":["account.rfq.SOL_USDC_PERP"],"id":"|id|","signature":[]}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "account.rfq.SOL_USDC_PERP",
+  "data": {
+    "e": "rfqActive",
+    "E": 1730225470648996,
+    "T": 1730225470647080,
+    "s": "SOL_USDC_PERP",
+    "R": 9007199254740993,
+    "X": "New",
+    "w": 1730225470999,
+    "W": 1730225471999,
+    "Q": "240"
+  }
+}

@@ -1,0 +1,20 @@
+> {"method":"SUBSCRIBE","params":["kline.1m.SOL_USDC"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "kline.1m.SOL_USDC",
+  "data": {
+    "e": "kline",
+    "E": 1730225470648996,
+    "s": "SOL_USDC",
+    "t": "2025-01-01T04:00:00",
+    "T": "2025-01-01T04:01:00",
+    "X": true,
+    "o": "102",
+    "h": "110",
+    "l": "101.05",
+    "c": "108",
+    "v": "2.25",
+    "n": 8
+  }
+}

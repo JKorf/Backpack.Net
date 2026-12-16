@@ -1,0 +1,14 @@
+GET
+/api/v1/trades/history
+false
+UriParams: {"symbol":"SOL_USDC","limit":"1","offset":"2"}
+[
+  {
+    "id": 382223706,
+    "isBuyerMaker": false,
+    "price": "55.14",
+    "quantity": "0.01",
+    "quoteQuantity": "0.5514",
+    "timestamp": 1797415645376
+  }
+]

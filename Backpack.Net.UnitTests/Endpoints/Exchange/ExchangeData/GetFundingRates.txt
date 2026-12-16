@@ -1,0 +1,11 @@
+GET
+/api/v1/fundingRates
+false
+UriParams: {"symbol":"SOL_USDC_PERP","limit":1,"offset":2}
+[
+  {
+    "symbol": "SOL_USDC_PERP",
+    "intervalEndTimestamp": "2025-01-01T00:00:00",
+    "fundingRate": "0.0000125"
+  }
+]

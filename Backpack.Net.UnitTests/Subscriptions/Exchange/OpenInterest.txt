@@ -1,0 +1,12 @@
+> {"method":"SUBSCRIBE","params":["openInterest.SOL_USDC_PERP"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "openInterest.SOL_USDC_PERP",
+  "data": {
+    "e": "openInterest",
+    "E": 1730225470648996,
+    "s": "SOL_USDC_PERP",
+    "o": "1212.125"
+  }
+}

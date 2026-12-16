@@ -1,0 +1,28 @@
+POST
+/api/v1/orders
+true
+[
+  {
+    "operation": "Ok",
+    "id": "28",
+    "clientId": 4000000000,
+    "createdAt": 1735689600123,
+    "executedQuantity": "0",
+    "executedQuoteQuantity": "0",
+    "postOnly": true,
+    "price": "141",
+    "quantity": "12",
+    "reduceOnly": false,
+    "selfTradePrevention": "RejectTaker",
+    "status": "New",
+    "side": "Bid",
+    "symbol": "SOL_USDC_PERP",
+    "timeInForce": "GTC",
+    "orderType": "Limit"
+  },
+  {
+    "operation": "Err",
+    "code": "INSUFFICIENT_FUNDS",
+    "message": "Insufficient balance"
+  }
+]

@@ -1,0 +1,4 @@
+POST
+/api/v1/borrowLend
+true
+BodyParams: {"symbol":"SOL","side":"Lend","quantity":"12.5"}

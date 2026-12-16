@@ -5,6 +5,7 @@ using NUnit.Framework;
 using System;
 using System.Threading.Tasks;
 using Backpack.Net.Clients;
+using Backpack.Net.Objects.Models;
 using Backpack.Net.Objects.Options;
 
 namespace Backpack.Net.UnitTests
@@ -34,8 +35,8 @@ namespace Backpack.Net.UnitTests
         [TestCase]
         public async Task TestSubscriptions()
         {
-            //await RunAndCheckUpdate<>((client, updateHandler) => client.SpotApi.Account.SubscribeToUserDataUpdatesAsync(default, default, default, default, default, default, default, default), false, true);
-            //await RunAndCheckUpdate<>((client, updateHandler) => client.SpotApi.ExchangeData.SubscribeToTickerUpdatesAsync("ETHUSDT", updateHandler, default), true, false);
+            await RunAndCheckUpdate<BackpackBookTicker>((client, handler) =>
+                client.ExchangeApi.SubscribeToBookTickerUpdatesAsync("SOL_USDC", handler, default), true, false);
         } 
     }
 }

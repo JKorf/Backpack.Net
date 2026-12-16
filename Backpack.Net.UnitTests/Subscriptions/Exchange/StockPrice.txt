@@ -1,0 +1,15 @@
+> {"method":"SUBSCRIBE","params":["stockPrice.BRK.B"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "stockPrice.BRK.B",
+  "data": {
+    "e": "stockPrice",
+    "symbol": "BRK.B",
+    "timestamp": 1730225470647,
+    "session": "US_EQUITIES_REGULAR",
+    "ask": null,
+    "bid": "241",
+    "mid": "241.5"
+  }
+}

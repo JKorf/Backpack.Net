@@ -1,0 +1,18 @@
+> {"method":"SUBSCRIBE","params":["externalTicker.AAPL.US_USDC"],"id":"|id|"}
+< {"id":"|id|","error":null}
+
+{
+  "stream": "externalTicker.AAPL.US_USDC",
+  "data": {
+    "e": "externalTicker",
+    "E": 1730225470648996,
+    "s": "AAPL.US_USDC",
+    "o": "110",
+    "c": "115.25",
+    "v": "14.3",
+    "V": "1501.6",
+    "n": 10,
+    "h": "118",
+    "l": "101"
+  }
+}
