@@ -1,0 +1,65 @@
+GET
+/api/v1/markets
+false
+UriParams: {"marketType": "SPOT"}
+[
+  {
+    "symbol": "string",
+    "baseSymbol": "string",
+    "quoteSymbol": "string",
+    "marketType": "SPOT",
+    "filters": {
+      "price": {
+        "minPrice": "0.1",
+        "maxPrice": "0.1",
+        "tickSize": "0.1",
+        "maxMultiplier": "0.1",
+        "minMultiplier": "0.1",
+        "maxImpactMultiplier": "0.1",
+        "minImpactMultiplier": "0.1",
+        "meanMarkPriceBand": {
+          "maxMultiplier": "0.1",
+          "minMultiplier": "0.1",
+          "indexMaxMultiplier": "0.1",
+          "indexMinMultiplier": "0.1"
+        },
+        "meanPremiumBand": {
+          "tolerancePct": "0.1"
+        },
+        "discoveryBoundBand": {
+          "maxMultiplier": "0.1",
+          "minMultiplier": "0.1"
+        },
+        "borrowEntryFeeMaxMultiplier": "0.1",
+        "borrowEntryFeeMinMultiplier": "0.1",
+        "maxPriceUpdateMultiplier": "0.1",
+        "minPriceUpdateMultiplier": "0.1",
+        "marketOrderMaxSpreadMultiplier": "0.1"
+      },
+      "quantity": {
+        "minQuantity": "0.1",
+        "maxQuantity": "0.1",
+        "stepSize": "0.1"
+      }
+    },
+    "imfFunction": {
+      "type": "sqrt",
+      "base": "0.1",
+      "factor": "0.1"
+    },
+    "mmfFunction": {
+      "type": "sqrt",
+      "base": "0.1",
+      "factor": "0.1"
+    },
+    "fundingInterval": 0,
+    "fundingRateUpperBound": "0.1",
+    "fundingRateLowerBound": "0.1",
+    "openInterestLimit": "0.1",
+    "orderBookState": "Open",
+    "createdAt": "2025-01-01T00:00:00Z",
+    "visible": true,
+    "positionLimitWeight": "0.1",
+    "rwaMarketType": "STOCK"
+  }
+]

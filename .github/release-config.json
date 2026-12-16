@@ -1,0 +1,18 @@
+{
+  "baseBranch": "main",
+  "sdk": "11.0.100",
+  "packages": [
+    {
+      "key": "Backpack",
+      "project": "Backpack.Net/Backpack.Net.csproj",
+      "testProjects": [
+        "Backpack.Net.UnitTests/Backpack.Net.UnitTests.csproj"
+      ],
+      "packageId": "Backpack.Net",
+      "readme": "README.md",
+      "tagPrefix": "Backpack.Net.",
+      "releaseIntegrationTests": false,
+      "publishToGitHubPackages": true
+    }
+  ]
+}

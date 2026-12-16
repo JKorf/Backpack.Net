@@ -1,0 +1,17 @@
+GET
+/api/v1/klines
+false
+UriParams: {"symbol":"AAPL.US_USDC","interval":"1h","startTime":1735689600,"endTime":1735693200,"source":"External","priceType":"Last","fill":"false"}
+[
+  {
+    "start": "2025-01-01 00:00:00",
+    "end": "2025-01-01 01:00:00",
+    "open": "188.97",
+    "high": "192.24",
+    "low": "188.85",
+    "close": "192.17",
+    "quoteVolume": "57211.0259",
+    "trades": "427",
+    "volume": "300.65"
+  }
+]

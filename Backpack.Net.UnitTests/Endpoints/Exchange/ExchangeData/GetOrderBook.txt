@@ -1,0 +1,20 @@
+GET
+/api/v1/depth
+false
+UriParams: {"symbol":"SOL_USDC","limit":5}
+{
+  "asks": [
+    [
+      "55.22",
+      "194.11"
+    ]
+  ],
+  "bids": [
+    [
+      "55.21",
+      "485.75"
+    ]
+  ],
+  "lastUpdateId": "4884123737",
+  "timestamp": 1735689600123456
+}

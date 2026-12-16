@@ -1,0 +1,16 @@
+GET
+/api/v1/ticker
+false
+UriParams: {"symbol":"SOL_USDC","interval":"1w","source":"Venue"}
+{
+  "symbol": "SOL_USDC",
+  "firstPrice": "55.59",
+  "lastPrice": "55.24",
+  "priceChange": "-0.35",
+  "priceChangePercent": "-0.006296",
+  "high": "56.62",
+  "low": "54.63",
+  "volume": "11241.95",
+  "quoteVolume": "624715.3957",
+  "trades": "3287"
+}

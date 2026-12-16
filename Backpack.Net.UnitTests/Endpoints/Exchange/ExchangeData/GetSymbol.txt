@@ -1,0 +1,50 @@
+GET
+/api/v1/market
+false
+UriParams: {"symbol":"SOL_USDC"}
+{
+  "symbol": "SOL_USDC",
+  "baseSymbol": "SOL",
+  "quoteSymbol": "USDC",
+  "marketType": "SPOT",
+  "createdAt": "2025-01-21T06:34:54.691858",
+  "filters": {
+    "price": {
+      "minPrice": "0.01",
+      "maxPrice": null,
+      "tickSize": "0.01",
+      "maxMultiplier": "2",
+      "minMultiplier": "0.25",
+      "maxImpactMultiplier": "1.01",
+      "minImpactMultiplier": "0.99",
+      "meanMarkPriceBand": {
+        "indexMaxMultiplier": "1.01",
+        "indexMinMultiplier": "0.99",
+        "maxMultiplier": "1.1",
+        "minMultiplier": "0.9"
+      },
+      "meanPremiumBand": null,
+      "discoveryBoundBand": null,
+      "borrowEntryFeeMaxMultiplier": "1.01",
+      "borrowEntryFeeMinMultiplier": "0.99",
+      "maxPriceUpdateMultiplier": "1.005",
+      "minPriceUpdateMultiplier": "0.995",
+      "marketOrderMaxSpreadMultiplier": "1.03"
+    },
+    "quantity": {
+      "minQuantity": "0.01",
+      "maxQuantity": null,
+      "stepSize": "0.01"
+    }
+  },
+  "imfFunction": null,
+  "mmfFunction": null,
+  "fundingInterval": null,
+  "fundingRateLowerBound": null,
+  "fundingRateUpperBound": null,
+  "openInterestLimit": "0",
+  "orderBookState": "Open",
+  "positionLimitWeight": null,
+  "rwaMarketType": null,
+  "visible": true
+}
