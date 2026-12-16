@@ -30,7 +30,7 @@ namespace Backpack.Net.Clients.ExchangeApi
     {
         #region fields
         internal const int MaxStreamsPerRequest = 1000;
-        private readonly BackpackSocketClientExchangeSharedApi _sharedApi;
+        private readonly Lazy<BackpackSocketClientExchangeSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => BackpackErrors.Errors;
         #endregion
@@ -43,7 +43,7 @@ namespace Backpack.Net.Clients.ExchangeApi
         internal BackpackSocketClientExchangeApi(ILoggerFactory? loggerFactory, BackpackSocketOptions options) :
             base(loggerFactory, BackpackExchange.Metadata.Id, options.Environment.SocketClientAddress!, options, options.ExchangeOptions)
         {
-            _sharedApi = new BackpackSocketClientExchangeSharedApi(this);
+            _sharedApi = new(() => new BackpackSocketClientExchangeSharedApi(this));
         }
         #endregion
 
@@ -57,7 +57,7 @@ namespace Backpack.Net.Clients.ExchangeApi
             => new BackpackAuthenticationProvider(credentials);
 
         /// <inheritdoc />
-        public IBackpackSocketClientExchangeSharedApi SharedApi => _sharedApi;
+        public IBackpackSocketClientExchangeSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public Task<WebSocketResult<UpdateSubscription>> SubscribeToBookTickerUpdatesAsync(string symbol, Action<DataEvent<BackpackBookTicker>> onMessage, CancellationToken ct = default)

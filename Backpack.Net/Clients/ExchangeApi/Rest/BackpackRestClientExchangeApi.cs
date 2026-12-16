@@ -20,7 +20,7 @@ namespace Backpack.Net.Clients.ExchangeApi
     internal partial class BackpackRestClientExchangeApi : RestApiClient<BackpackEnvironment, BackpackAuthenticationProvider, BackpackCredentials>, IBackpackRestClientExchangeApi
     {
         #region fields 
-        private readonly BackpackRestClientExchangeSharedApi _sharedApi;
+        private readonly Lazy<BackpackRestClientExchangeSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => BackpackErrors.Errors;
 
@@ -47,13 +47,13 @@ namespace Backpack.Net.Clients.ExchangeApi
             ExchangeData = new BackpackRestClientExchangeApiExchangeData(_logger, this);
             Trading = new BackpackRestClientExchangeApiTrading(_logger, this);
 
-            _sharedApi = new BackpackRestClientExchangeSharedApi(this);
+            _sharedApi = new(() => new BackpackRestClientExchangeSharedApi(this));
         }
         #endregion
 
 
         /// <inheritdoc />
-        public IBackpackRestClientExchangeSharedApi SharedApi => _sharedApi;
+        public IBackpackRestClientExchangeSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(BackpackExchange._serializerContext);
