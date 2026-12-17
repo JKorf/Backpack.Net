@@ -261,3 +261,5 @@ For a one-time donation, use the address below. For another currency or network,
 Support the project through [GitHub Sponsors](https://github.com/sponsors/JKorf).
 
 ## Release notes
+* Version 1.0.0 - 17 Dec 2026
+    Initial release
