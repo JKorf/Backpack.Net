@@ -31,11 +31,6 @@ namespace Backpack.Net.Objects.Options
         public RestApiOptions ExchangeOptions { get; private set; } = new RestApiOptions();
 
         /// <summary>
-        /// Broker id
-        /// </summary>
-        public string? BrokerId { get; set; }
-
-        /// <summary>
         /// Optional broker key sent when placing a single order
         /// </summary>
         public string? BrokerKey { get; set; }
@@ -61,7 +56,6 @@ namespace Backpack.Net.Objects.Options
         internal BackpackRestOptions Set(BackpackRestOptions targetOptions)
         {
             targetOptions = base.Set<BackpackRestOptions>(targetOptions);
-            targetOptions.BrokerId = BrokerId;
             targetOptions.BrokerKey = BrokerKey;
             targetOptions.ReceiveWindow = ReceiveWindow;
             targetOptions.ExchangeOptions = ExchangeOptions.Set(targetOptions.ExchangeOptions);

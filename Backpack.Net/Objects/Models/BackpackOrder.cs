@@ -28,12 +28,12 @@ public record BackpackOrder
     /// ["<c>executedQuantity</c>"] Executed base asset quantity
     /// </summary>
     [JsonPropertyName("executedQuantity")]
-    public decimal? ExecutedQuantity { get; set; }
+    public decimal? QuantityFilled { get; set; }
     /// <summary>
     /// ["<c>executedQuoteQuantity</c>"] Executed quote asset quantity
     /// </summary>
     [JsonPropertyName("executedQuoteQuantity")]
-    public decimal? ExecutedQuoteQuantity { get; set; }
+    public decimal? QuoteQuantityFilled { get; set; }
     /// <summary>
     /// ["<c>symbol</c>"] Trading symbol
     /// </summary>

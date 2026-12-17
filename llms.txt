@@ -1,1 +1,18 @@
-TODO
+# Backpack.Net
+
+> A .NET client for Backpack Exchange spot and perpetual markets, account operations, trading, and public and private WebSocket streams. The NuGet package ID is BackpackExchange.Net.
+
+## Library usage
+
+- [Backpack.Net skill](.claude/skills/Backpack-net/SKILL.md) covers consumer conventions and routes tasks to the relevant reference.
+- [API surfaces](.claude/skills/Backpack-net/references/api-surfaces.md) map tasks to REST methods, WebSocket streams and Shared API V2 capabilities.
+- [Usage examples](.claude/skills/Backpack-net/references/usage.md) show Ed25519 authentication, REST calls, subscription cleanup and dependency injection.
+- [Operational considerations](.claude/skills/Backpack-net/references/safety.md) cover credentials, quantities, order outcomes and recovery.
+
+## Repository and reference
+
+- [README](README.md) provides installation instructions, a feature overview and documentation links.
+- [Repository instructions](AGENTS.md) describe the development workflow and documentation ownership.
+- [Client interfaces](Backpack.Net/Interfaces/Clients/) define the endpoint signatures and XML documentation.
+- [Library project](Backpack.Net/Backpack.Net.csproj) specifies the package ID, version, dependencies and target frameworks.
+- [AI-friendly examples](Examples/ai-friendly/) are complete console programs compiled by the documentation test.

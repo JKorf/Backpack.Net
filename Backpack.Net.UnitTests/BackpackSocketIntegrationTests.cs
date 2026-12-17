@@ -35,8 +35,29 @@ namespace Backpack.Net.UnitTests
         [TestCase]
         public async Task TestSubscriptions()
         {
+            if (!Run)
+                Assert.Ignore("Integration tests are disabled");
+
             await RunAndCheckUpdate<BackpackBookTicker>((client, handler) =>
                 client.ExchangeApi.SubscribeToBookTickerUpdatesAsync("SOL_USDC", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackOrderBookUpdate>((client, handler) =>
+                client.ExchangeApi.SubscribeToOrderBookUpdatesAsync("SOL_USDC", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackKlineUpdate>((client, handler) =>
+                client.ExchangeApi.SubscribeToKlineUpdatesAsync("SOL_USDC", Enums.KlineInterval.OneHour, handler, default), true, false);
+            await RunAndCheckUpdate<BackpackLiquidation>((client, handler) =>
+                client.ExchangeApi.SubscribeToLiquidationUpdatesAsync("SOL_USDC_PERP", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackMarkPriceUpdate>((client, handler) =>
+                client.ExchangeApi.SubscribeToMarkPriceUpdatesAsync("SOL_USDC_PERP", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackTickerUpdate>((client, handler) =>
+                client.ExchangeApi.SubscribeToTickerUpdatesAsync("SOL_USDC", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackStockPrice>((client, handler) =>
+                client.ExchangeApi.SubscribeToStockPriceUpdatesAsync("AAPL", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackStockIndicativeQuoteUpdate>((client, handler) =>
+                client.ExchangeApi.SubscribeToStockIndicativeQuoteUpdatesAsync("AAPL", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackOpenInterestUpdate>((client, handler) =>
+                client.ExchangeApi.SubscribeToOpenInterestUpdatesAsync("SOL_USDC_PERP", handler, default), true, false);
+            await RunAndCheckUpdate<BackpackTradeUpdate>((client, handler) =>
+                client.ExchangeApi.SubscribeToTradeUpdatesAsync("SOL_USDC_PERP", handler, default), true, false);
         } 
     }
 }

@@ -253,7 +253,7 @@ namespace Backpack.Net.Clients.ExchangeApi
                 ClientOrderId = order.ClientId?.ToString(CultureInfo.InvariantCulture),
                 OrderPrice = order.Price,
                 OrderQuantity = new SharedOrderQuantity(order.Quantity ?? order.TriggerQuantity, order.QuoteQuantity),
-                QuantityFilled = new SharedOrderQuantity(order.ExecutedQuantity, order.ExecutedQuoteQuantity),
+                QuantityFilled = new SharedOrderQuantity(order.QuantityFilled, order.QuoteQuantityFilled),
                 IsTriggerOrder = order.TriggerPrice.HasValue,
                 TriggerPrice = order.TriggerPrice,
                 TimeInForce = order.TimeInForce switch

@@ -22,7 +22,7 @@ namespace Backpack.Net
 #if NET8_0_OR_GREATER
         private readonly Lazy<Ed25519Credential> _signingCredential;
 #else
-        internal const string UnsupportedMessage = "Backpack authenticated requests require .NET 8 or later for Ed25519 signing.";
+        internal const string _unsupportedMessage = "Backpack authenticated requests require .NET 8 or later for Ed25519 signing.";
 #endif
 
         public BackpackAuthenticationProvider(BackpackCredentials credentials) : base(credentials, credentials)
@@ -129,7 +129,7 @@ namespace Backpack.Net
                 }
             }
 #else
-            throw new PlatformNotSupportedException(UnsupportedMessage);
+            throw new PlatformNotSupportedException(_unsupportedMessage);
 #endif
         }
 
@@ -169,7 +169,7 @@ namespace Backpack.Net
             var signature = SignEd25519(_signingCredential.Value, Encoding.UTF8.GetBytes(payload), SignOutputType.Base64);
             return [ApiCredentials.Key, signature, timestamp, window];
 #else
-            throw new PlatformNotSupportedException(UnsupportedMessage);
+            throw new PlatformNotSupportedException(_unsupportedMessage);
 #endif
         }
 

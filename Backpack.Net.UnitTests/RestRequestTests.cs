@@ -203,7 +203,6 @@ namespace Backpack.Net.UnitTests
             {
                 opts.AutoTimestamp = false;
                 opts.ApiCredentials = new BackpackCredentials(TestKey, TestSeed);
-                opts.BrokerId = "42";
                 opts.BrokerKey = "test-key";
             });
             var tester = new RestRequestValidator<BackpackRestClient>(client, "Endpoints/Exchange/Trading", "https://api.backpack.exchange", IsAuthenticated);
@@ -236,7 +235,6 @@ namespace Backpack.Net.UnitTests
                 };
                 var result = await c.ExchangeApi.Trading.PlaceMultipleOrdersAsync(orders);
                 Assert.That(result.Success, Is.True, result.Error?.ToString());
-                Assert.That(result.RequestHeaders!.GetValues("X-BROKER-ID").Single(), Is.EqualTo("42"));
                 Assert.That(result.RequestHeaders.Contains("X-BROKER-KEY"), Is.False);
                 using var body = JsonDocument.Parse(result.RequestBody!);
                 Assert.That(body.RootElement.GetArrayLength(), Is.EqualTo(2));

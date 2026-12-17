@@ -1,1 +1,4 @@
-TODO
+interface:
+  display_name: "Backpack.Net"
+  short_description: "Build C# integrations with Backpack Exchange."
+  default_prompt: "Use $backpack-net to implement a Backpack.Net REST, WebSocket, account, or trading workflow."

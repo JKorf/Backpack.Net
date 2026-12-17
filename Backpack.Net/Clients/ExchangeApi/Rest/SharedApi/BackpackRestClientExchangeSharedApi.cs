@@ -14,8 +14,8 @@ namespace Backpack.Net.Clients.ExchangeApi
     {
         private readonly BackpackRestClientExchangeApi _api;
 
-        private const string _topicSpotId = BackpackSharedMapping.SpotTopic;
-        private const string _topicFuturesId = BackpackSharedMapping.FuturesTopic;
+        private const string _topicSpotId = BackpackSharedMapping._spotTopic;
+        private const string _topicFuturesId = BackpackSharedMapping._futuresTopic;
         private const string _exchangeName = "Backpack";
 
         public override SharedClientInfo Discover() => SharedUtils.GetClientInfo(BackpackExchange.Metadata, this);

@@ -123,40 +123,38 @@ namespace Backpack.Net.UnitTests
             CryptoExchange.Net.Testing.TestHelpers.CheckForMissingSocketInterfaces<BackpackSocketClient>();
         }
 
-#warning TODO
-
         [Test]
         public void TestRestSpotSharedApiDiscoveryMatchesAggregate()
         {
-            //var (missingOptions, missingInterfaces) = CryptoExchange.Net.Testing.TestHelpers.ValidateSharedApi(new BackpackRestClient().SpotApi.SharedApi);
+            var (missingOptions, missingInterfaces) = CryptoExchange.Net.Testing.TestHelpers.ValidateSharedApi(new BackpackRestClient().ExchangeApi.SharedApi);
 
-            //Assert.That(missingOptions, Is.Empty);
-            //Assert.That(missingInterfaces, Is.Empty);
+            Assert.That(missingOptions, Is.Empty);
+            Assert.That(missingInterfaces, Is.Empty);
         }
 
         [Test]
         public void TestSocketSpotSharedApiDiscoveryMatchesAggregate()
         {
-            //var (missingOptions, missingInterfaces) = CryptoExchange.Net.Testing.TestHelpers.ValidateSharedApi(new BackpackRestClient().SpotApi.SharedApi);
+            var (missingOptions, missingInterfaces) = CryptoExchange.Net.Testing.TestHelpers.ValidateSharedApi(new BackpackRestClient().ExchangeApi.SharedApi);
 
-            //Assert.That(missingOptions, Is.Empty);
-            //Assert.That(missingInterfaces, Is.Empty);
+            Assert.That(missingOptions, Is.Empty);
+            Assert.That(missingInterfaces, Is.Empty);
         }
 
         [Test]
         public void TestSpotRestSharedApiDoesntHaveUnsupportedCapabilities()
         {
-            //var unsupported = CryptoExchange.Net.Testing.TestHelpers.ValidateUnsupportedCapabilities(new BackpackRestClient().SpotApi.SharedApi);
+            var unsupported = CryptoExchange.Net.Testing.TestHelpers.ValidateUnsupportedCapabilities(new BackpackRestClient().ExchangeApi.SharedApi);
 
-            //Assert.That(unsupported, Is.Empty);
+            Assert.That(unsupported, Is.Empty);
         }
 
         [Test]
         public void TestSpotSocketSharedApiDoesntHaveUnsupportedCapabilities()
         {
-            //var unsupported = CryptoExchange.Net.Testing.TestHelpers.ValidateUnsupportedCapabilities(new BackpackRestClient().SpotApi.SharedApi);
+            var unsupported = CryptoExchange.Net.Testing.TestHelpers.ValidateUnsupportedCapabilities(new BackpackRestClient().ExchangeApi.SharedApi);
 
-            //Assert.That(unsupported, Is.Empty);
+            Assert.That(unsupported, Is.Empty);
         }
     }
 }

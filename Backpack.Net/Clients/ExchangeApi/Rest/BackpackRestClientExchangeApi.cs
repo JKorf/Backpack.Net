@@ -74,7 +74,7 @@ namespace Backpack.Net.Clients.ExchangeApi
 #if !NET8_0_OR_GREATER
             // Check before the base client starts time synchronization or wraps signing exceptions.
             if (definition.Authenticated)
-                throw new PlatformNotSupportedException(BackpackAuthenticationProvider.UnsupportedMessage);
+                throw new PlatformNotSupportedException(BackpackAuthenticationProvider._unsupportedMessage);
 #endif
             var result = await base.SendAsync<T>(definition, parameters, cancellationToken, null, weight).ConfigureAwait(false);
             return result;

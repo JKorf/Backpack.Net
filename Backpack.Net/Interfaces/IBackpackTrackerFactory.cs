@@ -10,8 +10,6 @@ namespace Backpack.Net.Interfaces
     /// </summary>
     public interface IBackpackTrackerFactory : ITrackerFactory
     {
-#warning TODO
-
         /// <summary>
         /// Create a new Spot user data tracker
         /// </summary>

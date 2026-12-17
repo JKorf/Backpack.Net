@@ -13,7 +13,5 @@ namespace Backpack.Net.Interfaces.Clients
         /// </summary>
         /// <see cref="IBackpackSocketClientExchangeApi"/>
         public IBackpackSocketClientExchangeApi ExchangeApi { get; }
-
-
     }
 }

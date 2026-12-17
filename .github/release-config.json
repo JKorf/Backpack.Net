@@ -8,7 +8,7 @@
       "testProjects": [
         "Backpack.Net.UnitTests/Backpack.Net.UnitTests.csproj"
       ],
-      "packageId": "Backpack.Net",
+      "packageId": "BackpackExchange.Net",
       "readme": "README.md",
       "tagPrefix": "Backpack.Net.",
       "releaseIntegrationTests": false,

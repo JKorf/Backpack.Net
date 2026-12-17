@@ -23,22 +23,6 @@ namespace Backpack.Net
         }
 
         /// <summary>
-        /// Copy the public key and Ed25519 seed from a key and secret pair
-        /// </summary>
-        /// <param name="credential">Key and secret pair</param>
-        public BackpackCredentials(HMACCredential credential) : base(credential.Key, credential.Secret)
-        {
-        }
-
-        /// <summary>
-        /// Set the public key and private seed for Ed25519 signing
-        /// </summary>
-        /// <param name="key">Base64-encoded Ed25519 public key</param>
-        /// <param name="secret">Base64-encoded 32-byte Ed25519 private seed</param>
-        public BackpackCredentials WithHMAC(string key, string secret)
-            => WithEd25519(key, secret);
-
-        /// <summary>
         /// Set the public key and private seed for Ed25519 signing
         /// </summary>
         /// <param name="key">Base64-encoded Ed25519 public key</param>
@@ -53,6 +37,6 @@ namespace Backpack.Net
         }
 
         /// <inheritdoc />
-        public override ApiCredentials Copy() => new BackpackCredentials(this);
+        public override ApiCredentials Copy() => new BackpackCredentials(Key, Secret);
     }
 }

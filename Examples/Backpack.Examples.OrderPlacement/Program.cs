@@ -2,11 +2,11 @@ using Backpack.Net;
 using Backpack.Net.Clients;
 using Backpack.Net.Enums;
 
-const string spotSymbol = "BTCUSDT";
+const string spotSymbol = "ETH_USDC";
 
 // Replace with valid credentials or order placement will always fail
-var apiKey = "KEY";
-var apiSecret = "SECRET";
+var apiKey = "";
+var apiSecret = "";
 
 Console.WriteLine("Backpack.Net order placement example");
 Console.WriteLine();
@@ -24,18 +24,18 @@ static async Task PlaceSpotLimitOrderAsync(BackpackRestClient client)
 {
     Console.WriteLine($"Placing spot limit buy order for {spotSymbol}...");
 
-    var ticker = await client.SpotApi.ExchangeData.GetTickerAsync(spotSymbol);
+    var ticker = await client.ExchangeApi.ExchangeData.GetTickerAsync(spotSymbol);
     if (!ticker.Success)
     {
         Console.WriteLine($"Failed to get spot ticker: {ticker.Error}");
         return;
     }
 
-    var safePrice = Math.Round(ticker.Data.LastPrice * 0.95m, 2);
-    var order = await client.SpotApi.Trading.PlaceOrderAsync(
+    var safePrice = Math.Round(ticker.Data.LastPrice!.Value * 0.95m, 2);
+    var order = await client.ExchangeApi.Trading.PlaceOrderAsync(
         symbol: spotSymbol,
         side: OrderSide.Buy,
-        type: OrderType.Limit,
+        orderType: OrderType.Limit,
         quantity: 0.001m,
         price: safePrice);
 
@@ -45,16 +45,16 @@ static async Task PlaceSpotLimitOrderAsync(BackpackRestClient client)
         return;
     }
 
-    Console.WriteLine($"Placed spot order {order.Data.OrderId}, status: {order.Data.Status}");
+    Console.WriteLine($"Placed spot order {order.Data.Id}, status: {order.Data.Status}");
 
-    var orderStatus = await client.SpotApi.Trading.GetOrderAsync(spotSymbol, orderId: order.Data.OrderId);
+    var orderStatus = await client.ExchangeApi.Trading.GetOpenOrderAsync(spotSymbol, orderId: order.Data.Id);
     if (orderStatus.Success)
         Console.WriteLine($"Spot order status: {orderStatus.Data.Status}, filled: {orderStatus.Data.QuantityFilled}");
     else
         Console.WriteLine($"Failed to query spot order: {orderStatus.Error}");
 
-    var cancel = await client.SpotApi.Trading.CancelOrderAsync(spotSymbol, orderId: order.Data.OrderId);
+    var cancel = await client.ExchangeApi.Trading.CancelOrderAsync(spotSymbol, orderId: order.Data.Id);
     Console.WriteLine(cancel.Success
-        ? $"Cancelled spot order {order.Data.OrderId}"
+        ? $"Cancelled spot order {order.Data.Id}"
         : $"Failed to cancel spot order: {cancel.Error}");
 }

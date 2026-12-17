@@ -24,7 +24,6 @@ namespace Microsoft.Extensions.DependencyInjection
     /// </summary>
     public static class ServiceCollectionExtensions
     {
-
         /// <summary>
         /// Add services such as the IBackpackRestClient and IBackpackSocketClient. Configures the services based on the provided configuration.
         /// </summary>

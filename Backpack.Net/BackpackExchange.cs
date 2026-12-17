@@ -8,6 +8,8 @@ using System.Text.Json;
 using CryptoExchange.Net.Converters.SystemTextJson;
 using CryptoExchange.Net.Converters;
 using CryptoExchange.Net;
+using CryptoExchange.Net.RateLimiting.Guards;
+using CryptoExchange.Net.RateLimiting.Filters;
 
 namespace Backpack.Net
 {
@@ -34,14 +36,12 @@ namespace Backpack.Net
         /// <summary>
         /// Platform metadata
         /// </summary>
-#warning TODO
         public static PlatformInfo Metadata { get; } = new PlatformInfo(
                 "Backpack",
                 "Backpack",
-                "",
-                "",
-                ["",
-                 ""],
+                "https://raw.githubusercontent.com/JKorf/Backpack.Net/main/Backpack.Net/Icon/icon.png",
+                "https://backpack.exchange",
+                ["https://docs.backpack.exchange/#section/Introduction"],
                 PlatformType.CryptoCurrencyExchange,
                 CentralizationType.Centralized,
                 BackpackEnvironment.All
@@ -70,10 +70,10 @@ namespace Backpack.Net
             baseAsset = AssetAliases.CommonToExchangeName(baseAsset.ToUpperInvariant());
             quoteAsset = AssetAliases.CommonToExchangeName(quoteAsset.ToUpperInvariant());
 
-            if (tradingMode.IsPerpetual())
-                return $"{baseAsset}_{quoteAsset}_PERP";
-
+            if (tradingMode == TradingMode.Spot)
             return $"{baseAsset}_{quoteAsset}";
+
+            return $"{baseAsset}_{quoteAsset}_PERP";
         }
 
         /// <summary>
@@ -105,7 +105,11 @@ namespace Backpack.Net
 
         private void Initialize()
         {
-            Backpack = new RateLimitGate("Backpack");
+            Backpack = new RateLimitGate("Backpack")
+                .AddGuard(new RateLimitGuard(RateLimitGuard.PerApiKey, [], 1000, TimeSpan.FromMinutes(1), RateLimitWindowType.Sliding))
+                .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, [], 2000, TimeSpan.FromMinutes(1), RateLimitWindowType.Sliding))
+                .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, 
+                    new ExactPathsFilter(["/wapi/v1/history/fills", "/wapi/v1/history/orders", "/api/v1/trades/history"]), 60, TimeSpan.FromMinutes(2), RateLimitWindowType.Sliding));
             Backpack.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
             Backpack.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
         }

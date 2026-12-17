@@ -13,11 +13,11 @@ public enum OrderType
     /// <summary>
     /// ["<c>Market</c>"] Market
     /// </summary>
-    [Map("Market")]
+    [Map("Market", "MARKET")]
     Market,
     /// <summary>
     /// ["<c>Limit</c>"] Limit
     /// </summary>
-    [Map("Limit")]
+    [Map("Limit", "LIMIT")]
     Limit,
 }

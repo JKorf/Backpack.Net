@@ -234,7 +234,7 @@ namespace Backpack.Net.Clients.ExchangeApi
         {
 #if !NET8_0_OR_GREATER
             if (authenticated)
-                throw new PlatformNotSupportedException(BackpackAuthenticationProvider.UnsupportedMessage);
+                throw new PlatformNotSupportedException(BackpackAuthenticationProvider._unsupportedMessage);
 #endif
             string[] topics;
             if (symbols == null && authenticated)

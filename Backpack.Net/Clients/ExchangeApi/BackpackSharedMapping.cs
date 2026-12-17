@@ -7,13 +7,13 @@ namespace Backpack.Net.Clients.ExchangeApi
 {
     internal static class BackpackSharedMapping
     {
-        internal const string SpotTopic = "BackpackSpot";
-        internal const string FuturesTopic = "BackpackFutures";
+        internal const string _spotTopic = "BackpackSpot";
+        internal const string _futuresTopic = "BackpackFutures";
 
         internal static SharedSymbol? ParseSymbol(string name, string environment)
         {
             var perpetual = name.EndsWith("_PERP", StringComparison.Ordinal);
-            var cached = ExchangeSymbolCache.ParseSymbol(perpetual ? FuturesTopic : SpotTopic, environment, null, name);
+            var cached = ExchangeSymbolCache.ParseSymbol(perpetual ? _futuresTopic : _spotTopic, environment, null, name);
             if (cached != null)
                 return cached;
 
