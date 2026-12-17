@@ -260,6 +260,12 @@ For a one-time donation, use the address below. For another currency or network,
 ### Sponsor
 Support the project through [GitHub Sponsors](https://github.com/sponsors/JKorf).
 
+## Disclaimer
+
+Backpack.Net is developed with care, and efforts are made to address issues as they’re discovered. Bugs can still occur. To the extent permitted by applicable law, no responsibility is accepted for any loss of funds arising from use of the library.
+
+Backpack.Net may include a default client reference on supported order requests. Backpack may use this reference to provide compensation that supports ongoing development and maintenance. The reference serves as attribution at no additional cost to you.
+
 ## Release notes
 * Version 1.0.0 - 17 Dec 2026
     Initial release
