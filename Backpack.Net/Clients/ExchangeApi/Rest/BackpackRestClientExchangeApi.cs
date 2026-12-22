@@ -77,6 +77,12 @@ namespace Backpack.Net.Clients.ExchangeApi
                 throw new PlatformNotSupportedException(BackpackAuthenticationProvider._unsupportedMessage);
 #endif
             var result = await base.SendAsync<T>(definition, parameters, cancellationToken, null, weight).ConfigureAwait(false);
+            if (!result.Success)
+                return result;
+
+            if (definition.AllowEmptyResponse && result.Data == null)
+                return HttpResult.Fail<T>(result, new ServerError(ErrorType.Unknown, "No data for symbol"));
+
             return result;
         }
 

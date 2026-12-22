@@ -10,6 +10,7 @@ using Microsoft.Extensions.Logging;
 using Backpack.Net.Interfaces.Clients.ExchangeApi;
 using Backpack.Net.Objects.Models;
 using Backpack.Net.Enums;
+using CryptoExchange.Net.Objects.Errors;
 
 namespace Backpack.Net.Clients.ExchangeApi
 {
@@ -289,7 +290,8 @@ namespace Backpack.Net.Clients.ExchangeApi
             parameters.Add("symbol", symbol);
             parameters.Add("interval", interval);
             parameters.Add("source", source);
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/v1/ticker", BackpackExchange.RateLimiter.Backpack, 1, false);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/v1/ticker", BackpackExchange.RateLimiter.Backpack, 1, false,
+                allowEmptyResponse: true);
             return await _baseClient.SendAsync<BackpackTicker>(request, parameters, ct).ConfigureAwait(false);
         }
 
