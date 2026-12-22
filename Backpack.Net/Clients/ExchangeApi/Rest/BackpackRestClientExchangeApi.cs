@@ -80,7 +80,7 @@ namespace Backpack.Net.Clients.ExchangeApi
             if (!result.Success)
                 return result;
 
-            if (definition.AllowEmptyResponse && result.Data == null)
+            if (!definition.AllowEmptyResponse && result.Data == null)
                 return HttpResult.Fail<T>(result, new ServerError(ErrorType.Unknown, "No data for symbol"));
 
             return result;

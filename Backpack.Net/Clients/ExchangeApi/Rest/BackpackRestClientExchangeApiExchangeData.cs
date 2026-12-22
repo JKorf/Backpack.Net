@@ -290,8 +290,7 @@ namespace Backpack.Net.Clients.ExchangeApi
             parameters.Add("symbol", symbol);
             parameters.Add("interval", interval);
             parameters.Add("source", source);
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/v1/ticker", BackpackExchange.RateLimiter.Backpack, 1, false,
-                allowEmptyResponse: true);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/v1/ticker", BackpackExchange.RateLimiter.Backpack, 1, false);
             return await _baseClient.SendAsync<BackpackTicker>(request, parameters, ct).ConfigureAwait(false);
         }
 
