@@ -1,9 +1,10 @@
+using Backpack.Net.Enums;
+using Backpack.Net.Interfaces.Clients.ExchangeApi;
+using Backpack.Net.Objects.Models;
+using CryptoExchange.Net;
 using CryptoExchange.Net.Converters.SystemTextJson;
 using CryptoExchange.Net.Objects;
 using Microsoft.Extensions.Logging;
-using Backpack.Net.Interfaces.Clients.ExchangeApi;
-using Backpack.Net.Enums;
-using Backpack.Net.Objects.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -103,8 +104,15 @@ namespace Backpack.Net.Clients.ExchangeApi
             parameters.Add("takeProfitLimitPrice", takeProfitLimitPrice);
             parameters.Add("slippageTolerance", slippageTolerance);
             parameters.Add("slippageToleranceType", slippageToleranceType);
+
+            Dictionary<string, string>? headers = null;
+            if (LibraryHelpers.TryGetClientReference(() => _baseClient.ClientOptions.BrokerKey, "Backpack", "Key", out var id))
+            {
+                headers = new Dictionary<string, string>();
+                headers["X-BROKER-KEY"] = id!;
+            }
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "/api/v1/order", BackpackExchange.RateLimiter.Backpack, 1, true);
-            return await _baseClient.SendAsync<BackpackOrder>(request, parameters, ct).ConfigureAwait(false);
+            return await _baseClient.SendAsync<BackpackOrder>(request, parameters, ct, headers: headers).ConfigureAwait(false);
         }
 
         #endregion
@@ -170,9 +178,16 @@ namespace Backpack.Net.Clients.ExchangeApi
                 orderParameters[i] = item;
             }
 
+            Dictionary<string, string>? headers = null;
+            if (LibraryHelpers.TryGetClientReference(() => _baseClient.ClientOptions.BrokerKey, "Backpack", "Id", out var id))
+            {
+                headers = new Dictionary<string, string>();
+                headers["X-BROKER-ID"] = id!;
+            }
+
             var parameters = new Parameters(orderParameters, BackpackExchange._bodyParameterSerializationSettings);
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "/api/v1/orders", BackpackExchange.RateLimiter.Backpack, 1, true);
-            var result = await _baseClient.SendAsync<BackpackBatchOrderResult[]>(request, parameters, ct).ConfigureAwait(false);
+            var result = await _baseClient.SendAsync<BackpackBatchOrderResult[]>(request, parameters, ct, headers: headers).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<CallResult<BackpackOrder>[]>(result);
 

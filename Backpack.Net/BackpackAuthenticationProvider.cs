@@ -120,14 +120,6 @@ namespace Backpack.Net
             requestConfig.Headers["X-Timestamp"] = timestamp;
             requestConfig.Headers["X-Window"] = window;
             requestConfig.Headers["X-Signature"] = SignEd25519(_signingCredential.Value, bytes, SignOutputType.Base64);
-            if (instruction == "orderExecute")
-            {
-                if (definition.Path == "/api/v1/order")
-                {
-                    if (LibraryHelpers.TryGetClientReference(() => options.BrokerKey, "Backpack", null, out var id))
-                        requestConfig.Headers["X-BROKER-KEY"] = id!;
-                }
-            }
 #else
             throw new PlatformNotSupportedException(_unsupportedMessage);
 #endif
